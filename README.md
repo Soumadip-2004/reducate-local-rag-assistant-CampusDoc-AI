@@ -148,8 +148,8 @@ reducate-local-rag-assistant/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<YOUR_USERNAME>/<YOUR_REPO_NAME>.git
-cd reducate-local-rag-assistant
+git clone https://github.com/Soumadip-2004/reducate-local-rag-assistant-CampusDoc-AI.git
+cd reducate-local-rag-assistant-CampusDoc-AI
 
 # 2. Install dependencies (uses prebuilt AVX2-safe CPU wheel — no C++ compiler needed!)
 pip install --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -r requirements.txt
