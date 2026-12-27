@@ -1,0 +1,16 @@
+# Large local model weights (downloaded via `python download_model.py`)
+models/*.gguf
+models/*.bin
+models/*.safetensors
+
+# Python & OS clutter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Cached index (rebuilt automatically on first run in ~15s)
+index_cache/

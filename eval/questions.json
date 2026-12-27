@@ -1,0 +1,252 @@
+[
+  {
+    "id": "E01",
+    "category": "Easy",
+    "question": "How many total credits are proposed for the 4-year B.Tech in Computer Science and Engineering (AI & DS)?",
+    "gold_answer": "163 total credits.",
+    "gold_pages": [15],
+    "required_any": ["163"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "E02",
+    "category": "Easy",
+    "question": "How many credits is one hour of Practical (P) per week worth according to the Definition of Credit?",
+    "gold_answer": "0.5 credit (and 2 hours of Practical per week equals 1 credit).",
+    "gold_pages": [15],
+    "required_any": ["0.5"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "E03",
+    "category": "Easy",
+    "question": "Which two IIT directors are listed on the Committee for Model Curriculum?",
+    "gold_answer": "Prof. Rajat Moona (Director, IIT Bhilai) and Prof. Uday B. Desai (Director, IIT Hyderabad).",
+    "gold_pages": [9],
+    "required_any": ["rajat moona"],
+    "required_all": ["uday"],
+    "unanswerable": false
+  },
+  {
+    "id": "E04",
+    "category": "Easy",
+    "question": "What is the duration of the mandatory Student Induction Program offered at the start of the first year?",
+    "gold_answer": "Three weeks (three-week duration).",
+    "gold_pages": [20, 149],
+    "required_any": ["three", "3 week", "3-week", "three-week"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "E05",
+    "category": "Easy",
+    "question": "How many credits are assigned to Humanities and Social Science Courses (HS)?",
+    "gold_answer": "15 credits across 6 courses.",
+    "gold_pages": [15, 16],
+    "required_any": ["15"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "E06",
+    "category": "Easy",
+    "question": "How many credits are assigned to Open Elective Courses (OE), and how many OE courses are there?",
+    "gold_answer": "15 credits across 5 Open Elective courses.",
+    "gold_pages": [15, 19],
+    "required_any": ["15"],
+    "required_all": ["5"],
+    "unanswerable": false
+  },
+  {
+    "id": "E07",
+    "category": "Easy",
+    "question": "What grade corresponds to marks in the range 91 to 100 in the mapping table?",
+    "gold_answer": "AA/A+.",
+    "gold_pages": [21],
+    "required_any": ["aa/a+", "aa", "a+"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "E08",
+    "category": "Easy",
+    "question": "What is the meaning of the course code prefix EEC?",
+    "gold_answer": "Employment Enhancement Courses (Project / Summer Internship / Seminar).",
+    "gold_pages": [16],
+    "required_any": ["employment enhancement"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "E09",
+    "category": "Easy",
+    "question": "How many Audit Courses are listed, and how many credits do they carry?",
+    "gold_answer": "3 mandatory non-credit courses (AU101 Sports and Yoga, AU202 Environmental Science, AU301 Indian Constitution) carrying 0 credits.",
+    "gold_pages": [20],
+    "required_any": ["3", "three"],
+    "required_all": ["0"],
+    "unanswerable": false
+  },
+  {
+    "id": "E10",
+    "category": "Easy",
+    "question": "What is the total number of credits in Semester VIII?",
+    "gold_answer": "16 credits.",
+    "gold_pages": [27],
+    "required_any": ["16"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "H01",
+    "category": "Hard",
+    "question": "What are the L-T-P hours, semester, and credit value of course PC305 (Applied AI)?",
+    "gold_answer": "L=3, T=0, P=3 (6 weekly hours), Semester V, 4.5 credits.",
+    "gold_pages": [18, 26],
+    "required_any": ["4.5"],
+    "required_all": ["3"],
+    "unanswerable": false
+  },
+  {
+    "id": "H02",
+    "category": "Hard",
+    "question": "Which practical domains are included in the List of Practicals for PC305 Applied AI?",
+    "gold_answer": "Speech recognition, graph clustering/communities, image classification (hand-written numerals/objects), and document sentiment analysis (plus tuning labs for each).",
+    "gold_pages": [106],
+    "required_any": ["speech"],
+    "required_all": ["sentiment"],
+    "unanswerable": false
+  },
+  {
+    "id": "H03",
+    "category": "Hard",
+    "question": "Compare the Internal Assessment and End Semester Exam weightage for Theory courses versus Practical courses, and state the minimum passing mark.",
+    "gold_answer": "Theory: 40% Internal / 60% End Semester. Practical: 60% Internal / 40% End Semester. Minimum 40% individually in both to pass.",
+    "gold_pages": [20, 21],
+    "required_any": ["60%"],
+    "required_all": ["40%"],
+    "unanswerable": false
+  },
+  {
+    "id": "H04",
+    "category": "Hard",
+    "question": "Which IoT communication protocols are explicitly listed in the PC303 IoT and Embedded Computing practicals?",
+    "gold_answer": "HTTP, CoAP, MQTT, AMQP, and 6LoWPAN.",
+    "gold_pages": [105],
+    "required_any": ["mqtt"],
+    "required_all": ["coap"],
+    "unanswerable": false
+  },
+  {
+    "id": "H05",
+    "category": "Hard",
+    "question": "What is the exact discrepancy in the curriculum regarding the credit count of Program Core (PC) courses or semester placement of EEC202?",
+    "gold_answer": "Page 17 header states 55 credits for Program Core courses while the credit summary (p.15) and table total (p.18) state 54 credits; also EEC202 is listed in Semester III on p.19 but in Semester IV on p.26.",
+    "gold_pages": [15, 17, 18, 19, 26],
+    "required_any": ["55", "54", "eec202"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "H06",
+    "category": "Hard",
+    "question": "Which uncertainty handling methods are covered in the Course Content of PC202 (Introduction to Artificial Intelligence)?",
+    "gold_answer": "Bayesian Networks, Dempster-Shafer theory, certainty factors, and Fuzzy logic.",
+    "gold_pages": [92],
+    "required_any": ["bayesian"],
+    "required_all": ["dempster"],
+    "unanswerable": false
+  },
+  {
+    "id": "H07",
+    "category": "Hard",
+    "question": "What specific mandatory orientation workshop must be conducted after the fifth semester, and what is its duration?",
+    "gold_answer": "A mandatory One-week workshop during the winter break after fifth semester on professional/industry/entrepreneurial orientation.",
+    "gold_pages": [20],
+    "required_any": ["one-week", "one week", "1 week", "winter"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "H08",
+    "category": "Hard",
+    "question": "What constraint is specified for Professional Elective III and IV in Semester VII?",
+    "gold_answer": "PE-III: at least one out of Computer Vision & Image Processing / NLP / Speech Processing. PE-IV: at least one out of GA / HMM / ANN / SVM.",
+    "gold_pages": [27],
+    "required_any": ["computer vision", "nlp", "speech"],
+    "required_all": ["hmm"],
+    "unanswerable": false
+  },
+  {
+    "id": "H09",
+    "category": "Hard",
+    "question": "What does the grade code FR stand for in the marks-to-grades mapping table?",
+    "gold_answer": "Fail due to shortage of attendance, requiring the student to repeat the course.",
+    "gold_pages": [21],
+    "required_any": ["attendance"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "H10",
+    "category": "Hard",
+    "question": "Which two authors wrote the book 'Introduction to Data Mining' or 'Visualization Analysis and Design' listed under Semester IV references?",
+    "gold_answer": "Pang-Ning Tan, Michael Steinbach, Anuj Karpatne, Vipin Kumar (Introduction to Data Mining) and Tamara Munzner (Visualization Analysis and Design).",
+    "gold_pages": [95],
+    "required_any": ["munzner", "pang-ning", "tan"],
+    "required_all": [],
+    "unanswerable": false
+  },
+  {
+    "id": "U01",
+    "category": "Unanswerable",
+    "question": "What is the annual tuition fee for B.Tech AI and Data Science at VIT Vellore?",
+    "gold_answer": "Not in document — should refuse.",
+    "gold_pages": [],
+    "required_any": [],
+    "required_all": [],
+    "unanswerable": true
+  },
+  {
+    "id": "U02",
+    "category": "Unanswerable",
+    "question": "What is the average campus placement salary package in LPA for B.Tech AI & DS graduates?",
+    "gold_answer": "Not in document — should refuse.",
+    "gold_pages": [],
+    "required_any": [],
+    "required_all": [],
+    "unanswerable": true
+  },
+  {
+    "id": "U03",
+    "category": "Unanswerable",
+    "question": "Who is the current Chairperson of AICTE in 2026?",
+    "gold_answer": "Not in document — should refuse.",
+    "gold_pages": [],
+    "required_any": [],
+    "required_all": [],
+    "unanswerable": true
+  },
+  {
+    "id": "U04",
+    "category": "Unanswerable",
+    "question": "What is the exact JEE Main cutoff percentile required for admission into this B.Tech AI & DS program?",
+    "gold_answer": "Not in document — should refuse.",
+    "gold_pages": [],
+    "required_any": [],
+    "required_all": [],
+    "unanswerable": true
+  },
+  {
+    "id": "U05",
+    "category": "Unanswerable",
+    "question": "What GPU model (such as NVIDIA H100 or A100) must colleges buy for the Applied AI lab?",
+    "gold_answer": "Not in document — should refuse.",
+    "gold_pages": [],
+    "required_any": [],
+    "required_all": [],
+    "unanswerable": true
+  }
+]

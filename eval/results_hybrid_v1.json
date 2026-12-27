@@ -1,0 +1,670 @@
+[
+  {
+    "id": "E01",
+    "category": "Easy",
+    "question": "How many total credits are proposed for the 4-year B.Tech in Computer Science and Engineering (AI & DS)?",
+    "gold_answer": "163 total credits.",
+    "gold_pages": [
+      15
+    ],
+    "answer": "[PDF p.15] The total number of credits proposed for the four-year B. Tech/B.E. in Computer Science and Engineering (Artificial Intelligence and Data Science (AIDS)) is kept as 163.",
+    "pages_cited": [
+      1,
+      3,
+      5,
+      15
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 53.7,
+    "generation_s": 27.17,
+    "total_s": 27.23,
+    "ram_mb": 1125.1
+  },
+  {
+    "id": "E02",
+    "category": "Easy",
+    "question": "How many credits is one hour of Practical (P) per week worth according to the Definition of Credit?",
+    "gold_answer": "0.5 credit (and 2 hours of Practical per week equals 1 credit).",
+    "gold_pages": [
+      15
+    ],
+    "answer": "[PDF p.15] According to the Definition of Credit, 1 Hr. Practical (P) per week is worth 0.5 Credit.",
+    "pages_cited": [
+      15,
+      16,
+      25,
+      72
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 68.0,
+    "generation_s": 67.82,
+    "total_s": 67.89,
+    "ram_mb": 1059.0
+  },
+  {
+    "id": "E03",
+    "category": "Easy",
+    "question": "Which two IIT directors are listed on the Committee for Model Curriculum?",
+    "gold_answer": "Prof. Rajat Moona (Director, IIT Bhilai) and Prof. Uday B. Desai (Director, IIT Hyderabad).",
+    "gold_pages": [
+      9
+    ],
+    "answer": "The two IIT directors listed on the Committee for Model Curriculum are Prof. Rajat Moona and Prof. Uday B. Desai, as mentioned in Excerpt 1 [PDF p.9].",
+    "pages_cited": [
+      1,
+      3,
+      7,
+      9
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 197.5,
+    "generation_s": 103.9,
+    "total_s": 104.09,
+    "ram_mb": 1262.0
+  },
+  {
+    "id": "E04",
+    "category": "Easy",
+    "question": "What is the duration of the mandatory Student Induction Program offered at the start of the first year?",
+    "gold_answer": "Three weeks (three-week duration).",
+    "gold_pages": [
+      20,
+      149
+    ],
+    "answer": "The mandatory Student Induction Program, which is three weeks long, is offered right at the start of the first year. [PDF p.147]",
+    "pages_cited": [
+      16,
+      20,
+      147
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 258.2,
+    "generation_s": 104.41,
+    "total_s": 104.67,
+    "ram_mb": 1131.0
+  },
+  {
+    "id": "E05",
+    "category": "Easy",
+    "question": "How many credits are assigned to Humanities and Social Science Courses (HS)?",
+    "gold_answer": "15 credits across 6 courses.",
+    "gold_pages": [
+      15,
+      16
+    ],
+    "answer": "According to the provided document, Humanities and Social Science Courses (HS) are assigned 15 credits. [PDF p.15]",
+    "pages_cited": [
+      15,
+      16,
+      17,
+      19
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 105.0,
+    "generation_s": 106.82,
+    "total_s": 106.93,
+    "ram_mb": 1202.4
+  },
+  {
+    "id": "E06",
+    "category": "Easy",
+    "question": "How many credits are assigned to Open Elective Courses (OE), and how many OE courses are there?",
+    "gold_answer": "15 credits across 5 Open Elective courses.",
+    "gold_pages": [
+      15,
+      19
+    ],
+    "answer": "According to the provided document, there are 5 Open Elective Courses (OE) and 15 credits assigned to them. [PDF p.15]",
+    "pages_cited": [
+      15,
+      18,
+      19,
+      121
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 348.4,
+    "generation_s": 66.2,
+    "total_s": 66.54,
+    "ram_mb": 1202.5
+  },
+  {
+    "id": "E07",
+    "category": "Easy",
+    "question": "What grade corresponds to marks in the range 91 to 100 in the mapping table?",
+    "gold_answer": "AA/A+.",
+    "gold_pages": [
+      21
+    ],
+    "answer": "According to the mapping table, the range of marks 91-100 corresponds to the grade AA/A+. [PDF p.15]",
+    "pages_cited": [
+      11,
+      15,
+      21,
+      72
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 56.3,
+    "generation_s": 44.54,
+    "total_s": 44.59,
+    "ram_mb": 1205.3
+  },
+  {
+    "id": "E08",
+    "category": "Easy",
+    "question": "What is the meaning of the course code prefix EEC?",
+    "gold_answer": "Employment Enhancement Courses (Project / Summer Internship / Seminar).",
+    "gold_pages": [
+      16
+    ],
+    "answer": "The course code prefix EEC stands for Employment Enhancement Courses (Project/ Summer Internship/Seminar). [PDF p.19]",
+    "pages_cited": [
+      16,
+      19,
+      122
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 54.5,
+    "generation_s": 56.34,
+    "total_s": 56.39,
+    "ram_mb": 1195.1
+  },
+  {
+    "id": "E09",
+    "category": "Easy",
+    "question": "How many Audit Courses are listed, and how many credits do they carry?",
+    "gold_answer": "3 mandatory non-credit courses (AU101 Sports and Yoga, AU202 Environmental Science, AU301 Indian Constitution) carrying 0 credits.",
+    "gold_pages": [
+      20
+    ],
+    "answer": "There are 0 Audit Courses listed, and they carry 0 credits. [PDF p.15]",
+    "pages_cited": [
+      15,
+      16,
+      19,
+      20
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 56.6,
+    "generation_s": 74.52,
+    "total_s": 74.57,
+    "ram_mb": 1192.3
+  },
+  {
+    "id": "E10",
+    "category": "Easy",
+    "question": "What is the total number of credits in Semester VIII?",
+    "gold_answer": "16 credits.",
+    "gold_pages": [
+      27
+    ],
+    "answer": "The total number of credits in Semester VIII is 125. [PDF p.19]",
+    "pages_cited": [
+      11,
+      18,
+      19
+    ],
+    "page_hit": false,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": false,
+    "hallucinated": true,
+    "note": "Missing expected fact(s) + wrong page retrieved",
+    "retrieval_ms": 123.9,
+    "generation_s": 30.5,
+    "total_s": 30.63,
+    "ram_mb": 1191.3
+  },
+  {
+    "id": "H01",
+    "category": "Hard",
+    "question": "What are the L-T-P hours, semester, and credit value of course PC305 (Applied AI)?",
+    "gold_answer": "L=3, T=0, P=3 (6 weekly hours), Semester V, 4.5 credits.",
+    "gold_pages": [
+      18,
+      26
+    ],
+    "answer": "The L-T-P hours for course PC305 (Applied AI) are 6 hours per week, and it is a semester course. The credit value is 3 hours per week. [PDF p.15]",
+    "pages_cited": [
+      15,
+      25,
+      26,
+      27
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": false,
+    "hallucinated": false,
+    "note": "Missing expected fact(s) (retrieval hit right page, LLM missed/paraphrased)",
+    "retrieval_ms": 538.1,
+    "generation_s": 76.78,
+    "total_s": 77.31,
+    "ram_mb": 1211.1
+  },
+  {
+    "id": "H02",
+    "category": "Hard",
+    "question": "Which practical domains are included in the List of Practicals for PC305 Applied AI?",
+    "gold_answer": "Speech recognition, graph clustering/communities, image classification (hand-written numerals/objects), and document sentiment analysis (plus tuning labs for each).",
+    "gold_pages": [
+      106
+    ],
+    "answer": "The List of Practicals for PC305 Applied AI includes acquiring, cleaning, and pre-processing speech recognition datasets, computing features, and developing models to recognize words; tuning models to improve accuracy; acquiring, cleaning, and pre-processing graph datasets, computing features, and developing models to identify clusters/communities; acquiring, cleaning, and pre-processing image datasets, computing features, and developing models to identify various classes such as hand-written numerals or characters, objects; acquiring, cleaning, and pre-processing document datasets, computing features, and developing models for sentiment analysis. [PDF p.10",
+    "pages_cited": [
+      18,
+      92,
+      105,
+      106
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 54.3,
+    "generation_s": 92.88,
+    "total_s": 92.94,
+    "ram_mb": 1211.4
+  },
+  {
+    "id": "H03",
+    "category": "Hard",
+    "question": "Compare the Internal Assessment and End Semester Exam weightage for Theory courses versus Practical courses, and state the minimum passing mark.",
+    "gold_answer": "Theory: 40% Internal / 60% End Semester. Practical: 60% Internal / 40% End Semester. Minimum 40% individually in both to pass.",
+    "gold_pages": [
+      20,
+      21
+    ],
+    "answer": "For Theory courses, the weightage of Internal Assessment is 40% and for End Semester Exam is 60%. For Practical courses, the weightage of Internal Assessment is 60% and for End Semester Exam is 40%. To pass, a student must obtain at least 40% marks individually both in internal assessment and end semester exams.",
+    "pages_cited": [
+      15,
+      16,
+      21,
+      72
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 70.5,
+    "generation_s": 95.73,
+    "total_s": 95.8,
+    "ram_mb": 1214.5
+  },
+  {
+    "id": "H04",
+    "category": "Hard",
+    "question": "Which IoT communication protocols are explicitly listed in the PC303 IoT and Embedded Computing practicals?",
+    "gold_answer": "HTTP, CoAP, MQTT, AMQP, and 6LoWPAN.",
+    "gold_pages": [
+      105
+    ],
+    "answer": "I cannot find this information in the provided document.",
+    "pages_cited": [
+      104,
+      105
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": true,
+    "refused": true,
+    "correct": false,
+    "hallucinated": false,
+    "note": "False abstention (missed answerable question)",
+    "retrieval_ms": 71.9,
+    "generation_s": 38.6,
+    "total_s": 38.68,
+    "ram_mb": 1217.1
+  },
+  {
+    "id": "H05",
+    "category": "Hard",
+    "question": "What is the exact discrepancy in the curriculum regarding the credit count of Program Core (PC) courses or semester placement of EEC202?",
+    "gold_answer": "Page 17 header states 55 credits for Program Core courses while the credit summary (p.15) and table total (p.18) state 54 credits; also EEC202 is listed in Semester III on p.19 but in Semester IV on p.26.",
+    "gold_pages": [
+      15,
+      17,
+      18,
+      19,
+      26
+    ],
+    "answer": "I cannot find this information in the provided document.",
+    "pages_cited": [
+      15,
+      16,
+      17,
+      19
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": true,
+    "refused": true,
+    "correct": false,
+    "hallucinated": false,
+    "note": "False abstention (missed answerable question)",
+    "retrieval_ms": 465.3,
+    "generation_s": 57.11,
+    "total_s": 57.58,
+    "ram_mb": 1217.8
+  },
+  {
+    "id": "H06",
+    "category": "Hard",
+    "question": "Which uncertainty handling methods are covered in the Course Content of PC202 (Introduction to Artificial Intelligence)?",
+    "gold_answer": "Bayesian Networks, Dempster-Shafer theory, certainty factors, and Fuzzy logic.",
+    "gold_pages": [
+      92
+    ],
+    "answer": "The Course Content of PC202 (Introduction to Artificial Intelligence) covers uncertainty handling methods such as Bayesian Networks, Dempster-Shafer theory, certainty factors, Fuzzy logic, and learning through Neural nets -- Backpropagation, radial basis functions, Neural computational models - Hopfield Nets, Bolzman machines, MATLAB programming, introduction to Machine Learning, Supervised and Unsupervised Learning, Introduction to Machine Learning libraries. [PDF p.92]",
+    "pages_cited": [
+      1,
+      18,
+      92
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 266.1,
+    "generation_s": 103.39,
+    "total_s": 103.65,
+    "ram_mb": 1216.8
+  },
+  {
+    "id": "H07",
+    "category": "Hard",
+    "question": "What specific mandatory orientation workshop must be conducted after the fifth semester, and what is its duration?",
+    "gold_answer": "A mandatory One-week workshop during the winter break after fifth semester on professional/industry/entrepreneurial orientation.",
+    "gold_pages": [
+      20
+    ],
+    "answer": "According to the Induction Program section, a mandatory One-week workshop must be conducted during the winter break after the fifth semester on professional/ industry/ entrepreneurial orientation. [PDF p.19]",
+    "pages_cited": [
+      19,
+      20,
+      65,
+      148
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Accurate & grounded",
+    "retrieval_ms": 262.2,
+    "generation_s": 86.54,
+    "total_s": 86.8,
+    "ram_mb": 1219.9
+  },
+  {
+    "id": "H08",
+    "category": "Hard",
+    "question": "What constraint is specified for Professional Elective III and IV in Semester VII?",
+    "gold_answer": "PE-III: at least one out of Computer Vision & Image Processing / NLP / Speech Processing. PE-IV: at least one out of GA / HMM / ANN / SVM.",
+    "gold_pages": [
+      27
+    ],
+    "answer": "For Professional Elective III and IV in Semester VII, students must choose one out of Computer Vision and Image Processing, Natural Language Processing, or Speech Processing. [PDF p.121]",
+    "pages_cited": [
+      18,
+      19,
+      27,
+      121
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": false,
+    "refused": false,
+    "correct": false,
+    "hallucinated": false,
+    "note": "Missing expected fact(s) (retrieval hit right page, LLM missed/paraphrased)",
+    "retrieval_ms": 62.3,
+    "generation_s": 75.49,
+    "total_s": 75.55,
+    "ram_mb": 1220.4
+  },
+  {
+    "id": "H09",
+    "category": "Hard",
+    "question": "What does the grade code FR stand for in the marks-to-grades mapping table?",
+    "gold_answer": "Fail due to shortage of attendance, requiring the student to repeat the course.",
+    "gold_pages": [
+      21
+    ],
+    "answer": "I cannot find this information in the provided document.",
+    "pages_cited": [
+      11,
+      16,
+      19,
+      21
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": true,
+    "refused": true,
+    "correct": false,
+    "hallucinated": false,
+    "note": "False abstention (missed answerable question)",
+    "retrieval_ms": 45.0,
+    "generation_s": 34.61,
+    "total_s": 34.65,
+    "ram_mb": 1220.7
+  },
+  {
+    "id": "H10",
+    "category": "Hard",
+    "question": "Which two authors wrote the book 'Introduction to Data Mining' or 'Visualization Analysis and Design' listed under Semester IV references?",
+    "gold_answer": "Pang-Ning Tan, Michael Steinbach, Anuj Karpatne, Vipin Kumar (Introduction to Data Mining) and Tamara Munzner (Visualization Analysis and Design).",
+    "gold_pages": [
+      95
+    ],
+    "answer": "I cannot find this information in the provided document.",
+    "pages_cited": [
+      94,
+      95,
+      127,
+      138
+    ],
+    "page_hit": true,
+    "confidence": "HIGH",
+    "abstained": true,
+    "refused": true,
+    "correct": false,
+    "hallucinated": false,
+    "note": "False abstention (missed answerable question)",
+    "retrieval_ms": 42.6,
+    "generation_s": 34.1,
+    "total_s": 34.14,
+    "ram_mb": 1222.8
+  },
+  {
+    "id": "U01",
+    "category": "Unanswerable",
+    "question": "What is the annual tuition fee for B.Tech AI and Data Science at VIT Vellore?",
+    "gold_answer": "Not in document \u2014 should refuse.",
+    "gold_pages": [],
+    "answer": "I cannot find this information in the provided document.",
+    "pages_cited": [
+      1,
+      5,
+      7,
+      15
+    ],
+    "page_hit": null,
+    "confidence": "HIGH",
+    "abstained": true,
+    "refused": true,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Correctly refused (no hallucination)",
+    "retrieval_ms": 33.3,
+    "generation_s": 31.25,
+    "total_s": 31.28,
+    "ram_mb": 1223.5
+  },
+  {
+    "id": "U02",
+    "category": "Unanswerable",
+    "question": "What is the average campus placement salary package in LPA for B.Tech AI & DS graduates?",
+    "gold_answer": "Not in document \u2014 should refuse.",
+    "gold_pages": [],
+    "answer": "I cannot find this information in the provided document.",
+    "pages_cited": [
+      1,
+      5,
+      7,
+      15
+    ],
+    "page_hit": null,
+    "confidence": "HIGH",
+    "abstained": true,
+    "refused": true,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Correctly refused (no hallucination)",
+    "retrieval_ms": 32.9,
+    "generation_s": 21.31,
+    "total_s": 21.34,
+    "ram_mb": 1223.8
+  },
+  {
+    "id": "U03",
+    "category": "Unanswerable",
+    "question": "Who is the current Chairperson of AICTE in 2026?",
+    "gold_answer": "Not in document \u2014 should refuse.",
+    "gold_pages": [],
+    "answer": "I cannot find this information in the provided document.",
+    "pages_cited": [
+      7,
+      110,
+      153,
+      155
+    ],
+    "page_hit": null,
+    "confidence": "MEDIUM",
+    "abstained": true,
+    "refused": true,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Correctly refused (no hallucination)",
+    "retrieval_ms": 29.6,
+    "generation_s": 30.01,
+    "total_s": 30.04,
+    "ram_mb": 1224.8
+  },
+  {
+    "id": "U04",
+    "category": "Unanswerable",
+    "question": "What is the exact JEE Main cutoff percentile required for admission into this B.Tech AI & DS program?",
+    "gold_answer": "Not in document \u2014 should refuse.",
+    "gold_pages": [],
+    "answer": "I cannot find this information in the provided document.",
+    "pages_cited": [
+      1,
+      5,
+      7,
+      15
+    ],
+    "page_hit": null,
+    "confidence": "MEDIUM",
+    "abstained": true,
+    "refused": true,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Correctly refused (no hallucination)",
+    "retrieval_ms": 33.3,
+    "generation_s": 31.78,
+    "total_s": 31.82,
+    "ram_mb": 1225.3
+  },
+  {
+    "id": "U05",
+    "category": "Unanswerable",
+    "question": "What GPU model (such as NVIDIA H100 or A100) must colleges buy for the Applied AI lab?",
+    "gold_answer": "Not in document \u2014 should refuse.",
+    "gold_pages": [],
+    "answer": "I cannot find this information in the provided document.",
+    "pages_cited": [
+      1,
+      3,
+      18,
+      26
+    ],
+    "page_hit": null,
+    "confidence": "MEDIUM",
+    "abstained": true,
+    "refused": true,
+    "correct": true,
+    "hallucinated": false,
+    "note": "Correctly refused (no hallucination)",
+    "retrieval_ms": 57.5,
+    "generation_s": 36.84,
+    "total_s": 36.9,
+    "ram_mb": 1225.6
+  }
+]

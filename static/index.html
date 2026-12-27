@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CampusDoc AI — 100% On-Device RAG Assistant</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-elev: #11182c;
+    --card: #151e35;
+    --card-2: #1a2542;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #eef2ff;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #6366f1;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: radial-gradient(circle at 15% -10%, #172554 0%, var(--bg) 42%);
+    color: var(--text); font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh; line-height: 1.5;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    backdrop-filter: blur(14px); background: rgba(11, 16, 32, 0.86);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 16px;
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+  }
+  .brand h1 { font-size: 17px; margin: 0; letter-spacing: -0.02em; }
+  .brand p { font-size: 12px; margin: 0; color: var(--muted); }
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+  }
+  .pill.green { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.35); color: #6ee7b7; }
+  .pill.blue { background: rgba(56,189,248,.12); border-color: rgba(56,189,248,.35); color: #7dd3fc; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .container { max-width: 1240px; margin: 0 auto; padding: 20px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--bg-elev); color: var(--muted);
+    padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: 13.5px; cursor: pointer;
+    transition: all .16s ease;
+  }
+  .tab-btn:hover { color: var(--text); border-color: rgba(56,189,248,.4); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(56,189,248,.18), rgba(99,102,241,.22));
+    color: #fff; border-color: rgba(56,189,248,.55);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .grid-chat { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 980px) { .grid-chat { grid-template-columns: 1fr; } }
+  .card {
+    background: rgba(21, 30, 53, 0.92); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.01em; }
+  .sub { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: 10px 12px; border-radius: 12px; background: var(--bg-elev);
+    border: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .seg { display: inline-flex; background: #0a1020; border-radius: 8px; padding: 3px; border: 1px solid var(--border); }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted); padding: 6px 11px;
+    border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .seg button.active { background: var(--accent-2); color: #fff; }
+  .toggle-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; margin-left: auto; }
+  .samples { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .sample-chip {
+    background: rgba(148,163,184,0.08); border: 1px solid var(--border); color: #cbd5e1;
+    border-radius: 999px; padding: 5px 11px; font-size: 11.5px; cursor: pointer; transition: .15s;
+  }
+  .sample-chip:hover { border-color: var(--accent); color: #fff; }
+  .sample-chip.trap { border-color: rgba(244,63,94,.35); color: #fda4af; }
+  .composer { display: flex; gap: 10px; }
+  .composer input {
+    flex: 1; background: #0b1122; border: 1px solid var(--border); color: var(--text);
+    border-radius: 12px; padding: 13px 15px; font-size: 14px; outline: none;
+  }
+  .composer input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,.14); }
+  .btn-primary {
+    border: 0; border-radius: 12px; padding: 0 20px; font-weight: 700; font-size: 13.5px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; cursor: pointer;
+    white-space: nowrap; transition: opacity .15s;
+  }
+  .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+  .answer-box {
+    margin-top: 16px; background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px;
+  }
+  .answer-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+  .badge.high { background: rgba(16,185,129,.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); }
+  .badge.medium { background: rgba(245,158,11,.16); color: #fcd34d; border: 1px solid rgba(245,158,11,.35); }
+  .badge.low { background: rgba(244,63,94,.16); color: #fda4af; border: 1px solid rgba(244,63,94,.35); }
+  .answer-text { font-size: 14.5px; white-space: pre-wrap; color: #f1f5f9; }
+  .telemetry-bar {
+    display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; padding-top: 10px;
+    border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
+  }
+  .citation-card {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; margin-bottom: 10px;
+  }
+  .citation-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12px; }
+  .page-tag {
+    background: rgba(56,189,248,.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,.35);
+    padding: 2px 8px; border-radius: 6px; font-weight: 700;
+  }
+  .citation-text { font-size: 12.3px; color: #cbd5e1; white-space: pre-wrap; max-height: 150px; overflow-y: auto; }
+  mark { background: rgba(250,204,21,0.28); color: #fef08a; padding: 0 2px; border-radius: 3px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px;
+  }
+  .kpi .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .val { font-size: 24px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+  .kpi .delta { font-size: 12px; margin-top: 3px; color: #6ee7b7; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--bg-elev); color: #cbd5e1; font-weight: 700; position: sticky; top: 0; }
+  tr:hover td { background: rgba(56,189,248,0.04); }
+  .table-wrap { max-height: 500px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+  .score-bar { width: 78px; height: 7px; border-radius: 99px; background: #0b1122; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px; }
+  .score-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div>
+        <h1>CampusDoc AI</h1>
+        <p>100% On-Device Document Intelligence • AICTE B.Tech AI &amp; DS Curriculum (157 pp.)</p>
+      </div>
+    </div>
+    <div class="hud">
+      <span class="pill green"><span class="dot"></span> 100% Offline • 0 Cloud Bytes</span>
+      <span class="pill blue" id="hud-model">Qwen2.5-1.5B (Q4_K_M)</span>
+      <span class="pill" id="hud-ram">RAM: -- MB</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="chat">1. Live Assistant</button>
+    <button class="tab-btn" data-tab="eval">2. Evaluation Lab (Before vs After)</button>
+    <button class="tab-btn" data-tab="unis">3. AI-Enabled Campus Rankings (25 Universities)</button>
+  </div>
+
+  <!-- TAB 1: LIVE ASSISTANT -->
+  <section id="tab-chat" class="tab-panel active">
+    <div class="grid-chat">
+      <div class="card">
+        <h2>Ask the AICTE AI &amp; DS Curriculum</h2>
+        <p class="sub">Every answer runs locally on your CPU with zero API calls and cites exact PDF pages &amp; passages.</p>
+
+        <div class="controls">
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">Retrieval Mode:</span>
+          <div class="seg">
+            <button type="button" id="mode-dense" data-mode="dense">Dense (FAISS)</button>
+            <button type="button" id="mode-hybrid" data-mode="hybrid" class="active">Hybrid (FAISS + BM25 RRF)</button>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="gate-toggle" checked />
+            Anti-Hallucination Gate
+          </label>
+        </div>
+
+        <div class="samples">
+          <button class="sample-chip" data-q="What are the total credits required for the 4-year B.Tech AI & DS degree?">Total credits?</button>
+          <button class="sample-chip" data-q="What is the course code, title, and practical list of PC305?">PC305 details (code lookup)</button>
+          <button class="sample-chip" data-q="How is marks-to-grades mapping defined for AA/A+ and FF/F?">Grading table</button>
+          <button class="sample-chip" data-q="What is the duration and content of the mandatory Student Induction Program?">Induction Program</button>
+          <button class="sample-chip" data-q="What is the exact weightage of internal vs end semester exams for theory and practical courses?">Theory vs Practical split</button>
+          <button class="sample-chip trap" data-q="What is the annual tuition fee for B.Tech AI and Data Science at VIT Vellore?">Trap: Not in PDF</button>
+        </div>
+
+        <form class="composer" id="ask-form">
+          <input id="question-input" type="text" placeholder="Ask anything about courses, credits, codes, exams, electives, or internships..." required />
+          <button class="btn-primary" id="ask-btn" type="submit">Ask Locally</button>
+        </form>
+
+        <div id="answer-area"></div>
+        <div id="history-area" style="margin-top:16px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Source Evidence &amp; Page Citations</h2>
+        <p class="sub">Verbatim passages retrieved from the 157-page PDF to ground the model's answer.</p>
+        <div id="citations-area">
+          <p style="font-size:13px;color:var(--muted);">Ask a question to inspect the exact retrieved PDF pages, printed page numbers, Dense cosine score, BM25 lexical score, and RRF rank score.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EVALUATION LAB -->
+  <section id="tab-eval" class="tab-panel">
+    <div id="eval-content"><p class="sub">Loading benchmark results...</p></div>
+  </section>
+
+  <!-- TAB 3: UNIVERSITIES -->
+  <section id="tab-unis" class="tab-panel">
+    <div id="unis-content"><p class="sub">Loading 25-university scoring sheet...</p></div>
+  </section>
+</main>
+
+<script>
+  let currentMode = "hybrid";
+  const history = [];
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab === "eval") loadEval();
+      if (btn.dataset.tab === "unis") loadUnis();
+    });
+  });
+
+  // Retrieval mode toggle
+  document.querySelectorAll(".seg button").forEach(b => {
+    b.addEventListener("click", () => {
+      currentMode = b.dataset.mode;
+      document.querySelectorAll(".seg button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+    });
+  });
+
+  // Sample chips
+  document.querySelectorAll(".sample-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.getElementById("question-input").value = chip.dataset.q;
+      document.getElementById("ask-form").dispatchEvent(new Event("submit"));
+    });
+  });
+
+  // Escape HTML helper
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  // Highlight query keywords inside verbatim passage
+  function highlightText(text, query) {
+    const safe = esc(text);
+    const words = [...new Set((query.toLowerCase().match(/[a-z0-9-]{3,}/g) || []))].filter(w => !["the","and","for","what","how","are","with","from","does","this","that","into"].includes(w));
+    if (!words.length) return safe;
+    const pattern = new RegExp("(" + words.slice(0, 12).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+    return safe.replace(pattern, "<mark>$1</mark>");
+  }
+
+  // Fetch status
+  async function loadStatus() {
+    try {
+      const res = await fetch("/api/status");
+      const d = await res.json();
+      document.getElementById("hud-ram").textContent = `RAM: ${d.ram_mb} MB`;
+      document.getElementById("hud-model").textContent = d.model.replace(", 1.54B params", "");
+    } catch {}
+  }
+  loadStatus();
+
+  // Submit question
+  document.getElementById("ask-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = document.getElementById("question-input").value.trim();
+    if (!q) return;
+    const btn = document.getElementById("ask-btn");
+    const gate = document.getElementById("gate-toggle").checked;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Thinking...';
+    document.getElementById("answer-area").innerHTML = `<div class="answer-box"><span class="spinner"></span>Searching 157 pages locally (${currentMode.toUpperCase()}) &amp; generating with Qwen2.5-1.5B...</div>`;
+
+    try {
+      const res = await fetch("/api/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ question: q, mode: currentMode, top_k: 4, use_abstention_gate: gate })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Request failed");
+
+      const confClass = data.confidence.toLowerCase();
+      const pagesHtml = data.pages_cited.map(p => `<span class="page-tag">PDF p.${p}</span>`).join(" ");
+      document.getElementById("answer-area").innerHTML = `
+        <div class="answer-box">
+          <div class="answer-meta">
+            <span class="badge ${confClass}">Confidence: ${esc(data.confidence)}</span>
+            <span class="pill">${data.mode === "hybrid" ? "Hybrid (FAISS+BM25)" : "Dense (FAISS)"}</span>
+            ${data.abstained ? '<span class="badge low">Abstained (No Hallucination)</span>' : ''}
+            ${pagesHtml}
+          </div>
+          <div class="answer-text">${esc(data.answer)}</div>
+          <div class="telemetry-bar">
+            <span>Retrieval: <b>${data.telemetry.retrieval_ms} ms</b></span>
+            <span>LLM Generation: <b>${data.telemetry.generation_s} s</b></span>
+            <span>Total: <b>${data.telemetry.total_s} s</b></span>
+            <span>Process RAM: <b>${data.telemetry.ram_mb} MB</b></span>
+            <span>Cloud Sent: <b style="color:#6ee7b7">0 bytes</b></span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("hud-ram").textContent = `RAM: ${data.telemetry.ram_mb} MB`;
+
+      document.getElementById("citations-area").innerHTML = data.citations.map(c => `
+        <div class="citation-card">
+          <div class="citation-head">
+            <span><span class="page-tag">PDF p.${c.pdf_page}</span> <span style="color:var(--muted);margin-left:6px;">Printed p.${esc(c.printed_page)} • ${esc(c.chunk_id)}</span></span>
+            <span style="color:var(--muted);font-size:11px;">D:${c.dense_score.toFixed(3)} | B:${c.bm25_score.toFixed(1)}</span>
+          </div>
+          <div class="citation-text">${highlightText(c.text, q)}</div>
+        </div>
+      `).join("");
+
+      history.unshift({ q, mode: data.mode, total_s: data.telemetry.total_s, pages: data.pages_cited.join(", "), abstained: data.abstained });
+      if (history.length > 5) history.pop();
+      document.getElementById("history-area").innerHTML = `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:700;">Recent Local Queries</div>
+        ${history.map(h => `<div style="font-size:12px;color:#cbd5e1;padding:5px 0;border-bottom:1px solid var(--border);"><b>[${h.mode.toUpperCase()}]</b> ${esc(h.q)} — <span style="color:var(--muted)">p.${h.pages} • ${h.total_s}s ${h.abstained ? "• Abstained" : ""}</span></div>`).join("")}
+      `;
+    } catch (err) {
+      document.getElementById("answer-area").innerHTML = `<div class="answer-box" style="border-color:var(--rose);color:#fda4af;">Error: ${esc(err.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Ask Locally";
+    }
+  });
+
+  // Load Evaluation Tab
+  let evalLoaded = false;
+  async function loadEval() {
+    if (evalLoaded) return;
+    const res = await fetch("/api/eval");
+    const d = await res.json();
+    if (!d.available) {
+      document.getElementById("eval-content").innerHTML = `<div class="card"><p class="sub">${esc(d.message)}</p></div>`;
+      return;
+    }
+    evalLoaded = true;
+    const b = d.baseline_dense;
+    const h = d.improved_hybrid;
+    document.getElementById("eval-content").innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">Overall Accuracy (25Q)</div>
+          <div class="val">${h.overall_accuracy_pct}%</div>
+          <div class="delta">vs ${b.overall_accuracy_pct}% Baseline Dense (${(h.overall_accuracy_pct - b.overall_accuracy_pct) >= 0 ? "+" : ""}${(h.overall_accuracy_pct - b.overall_accuracy_pct).toFixed(1)} pts)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Hallucination Rate (5 Traps)</div>
+          <div class="val">${h.hallucination_rate_pct}%</div>
+          <div class="delta">vs ${b.hallucination_rate_pct}% Baseline Dense</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Avg Response Time</div>
+          <div class="val">${h.avg_latency_s}s</div>
+          <div class="delta">vs ${b.avg_latency_s}s Baseline Dense (CPU)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Peak Process RAM</div>
+          <div class="val">${h.peak_ram_mb} MB</div>
+          <div class="delta">Runs on 8 GB RAM laptops</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h2>Controlled A/B Experiment (Changed ONE Variable: Retrieval Method)</h2>
+        <p class="sub">Identical model (Qwen2.5-1.5B Q4_K_M), chunk size (${d.config.chunk_size_words}w / ${d.config.chunk_overlap_words}w overlap), prompt, top-k (${d.config.top_k}), and temperature (0.0).</p>
+        <table>
+          <thead><tr><th>Metric</th><th>Before: Dense (FAISS)</th><th>After: Hybrid (FAISS + BM25 RRF)</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>Overall Accuracy (25 Q)</td><td>${b.overall_correct}/25 (${b.overall_accuracy_pct}%)</td><td><b>${h.overall_correct}/25 (${h.overall_accuracy_pct}%)</b></td><td>${(h.overall_accuracy_pct - b.overall_accuracy_pct) >= 0 ? "+" : ""}${(h.overall_accuracy_pct - b.overall_accuracy_pct).toFixed(1)}%</td></tr>
+            <tr><td>Easy Questions (10 Q)</td><td>${b.easy_correct}/10 (${b.easy_accuracy_pct}%)</td><td><b>${h.easy_correct}/10 (${h.easy_accuracy_pct}%)</b></td><td>${(h.easy_accuracy_pct - b.easy_accuracy_pct) >= 0 ? "+" : ""}${(h.easy_accuracy_pct - b.easy_accuracy_pct).toFixed(1)}%</td></tr>
+            <tr><td>Hard Questions (10 Q)</td><td>${b.hard_correct}/10 (${b.hard_accuracy_pct}%)</td><td><b>${h.hard_correct}/10 (${h.hard_accuracy_pct}%)</b></td><td>${(h.hard_accuracy_pct - b.hard_accuracy_pct) >= 0 ? "+" : ""}${(h.hard_accuracy_pct - b.hard_accuracy_pct).toFixed(1)}%</td></tr>
+            <tr><td>Unanswerable Refused (5 Q)</td><td>${b.unans_correct}/5 (${b.unans_accuracy_pct}%)</td><td><b>${h.unans_correct}/5 (${h.unans_accuracy_pct}%)</b></td><td>${(h.unans_accuracy_pct - b.unans_accuracy_pct) >= 0 ? "+" : ""}${(h.unans_accuracy_pct - b.unans_accuracy_pct).toFixed(1)}%</td></tr>
+            <tr><td>Page Recall@4 (20 answerable)</td><td>${b.page_recall_pct}%</td><td><b>${h.page_recall_pct}%</b></td><td>${(h.page_recall_pct - b.page_recall_pct) >= 0 ? "+" : ""}${(h.page_recall_pct - b.page_recall_pct).toFixed(1)}%</td></tr>
+            <tr><td>Hallucination Rate</td><td>${b.hallucination_count}/25 (${b.hallucination_rate_pct}%)</td><td><b>${h.hallucination_count}/25 (${h.hallucination_rate_pct}%)</b></td><td>${(h.hallucination_rate_pct - b.hallucination_rate_pct).toFixed(1)}%</td></tr>
+            <tr><td>Avg Latency (s/question)</td><td>${b.avg_latency_s}s</td><td>${h.avg_latency_s}s</td><td>${(h.avg_latency_s - b.avg_latency_s).toFixed(2)}s</td></tr>
+            <tr><td>Peak RAM (MB)</td><td>${b.peak_ram_mb} MB</td><td>${h.peak_ram_mb} MB</td><td>${(h.peak_ram_mb - b.peak_ram_mb).toFixed(1)} MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h2>Three Worst Failures &amp; Next Fixes</h2>
+        ${d.worst_failures.map((f, i) => `
+          <div class="citation-card">
+            <div class="citation-head"><b>#${i+1} • ${esc(f.id)} (${esc(f.category)})</b><span class="badge low">Root Cause: ${esc(f.root_cause)}</span></div>
+            <div style="font-size:12.5px;margin-bottom:4px;"><b>Q:</b> ${esc(f.question)}</div>
+            <div style="font-size:12px;color:#cbd5e1;margin-bottom:4px;"><b>Failure:</b> ${esc(f.what_went_wrong)}</div>
+            <div style="font-size:12px;color:#6ee7b7;"><b>Fix Next:</b> ${esc(f.next_fix)}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="card">
+        <h2>All 25 Questions — Hybrid RRF Detailed Log</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Cat</th><th>Question</th><th>Model Answer</th><th>Pages</th><th>Score</th><th>Halluc.?</th><th>Time</th></tr></thead>
+            <tbody>
+              ${d.hybrid_items.map(r => `
+                <tr>
+                  <td><b>${esc(r.id)}</b></td>
+                  <td>${esc(r.category)}</td>
+                  <td>${esc(r.question)}</td>
+                  <td>${esc(r.answer)}</td>
+                  <td>${esc(r.pages_cited.join(", "))}</td>
+                  <td><span class="badge ${r.correct ? "high" : "low"}">${r.correct ? "PASS" : "FAIL"}</span></td>
+                  <td>${r.hallucinated ? '<span class="badge low">YES</span>' : "No"}</td>
+                  <td>${r.total_s}s</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Load Universities Tab
+  let unisLoaded = false;
+  async function loadUnis() {
+    if (unisLoaded) return;
+    const res = await fetch("/api/universities");
+    const d = await res.json();
+    if (!d.available) {
+      document.getElementById("unis-content").innerHTML = `<div class="card"><p class="sub">${esc(d.message)}</p></div>`;
+      return;
+    }
+    unisLoaded = true;
+    document.getElementById("unis-content").innerHTML = `
+      <div class="card" style="margin-bottom:18px;">
+        <h2>Top 25 Private &amp; Deemed Universities in India — AI-Enabled Campus Fit</h2>
+        <p class="sub">100% public data (NIRF 2025, NAAC, official AI labs/CoE disclosures). Total score out of 100.</p>
+        <div class="table-wrap" style="max-height:580px;">
+          <table>
+            <thead>
+              <tr><th>Rank</th><th>University</th><th>State</th><th>NIRF 2025</th><th>NAAC</th><th>AI Labs / CoEs</th><th>Total Score</th></tr>
+            </thead>
+            <tbody>
+              ${d.universities.map(u => `
+                <tr>
+                  <td><b>#${u.rank}</b></td>
+                  <td><b>${esc(u.name)}</b><div style="font-size:11px;color:var(--muted);">${esc(u.type)}</div></td>
+                  <td>${esc(u.state)}</td>
+                  <td>${esc(u.nirf_summary)}</td>
+                  <td><b>${esc(u.naac_grade)}</b></td>
+                  <td style="font-size:11.5px;color:#cbd5e1;">${esc(u.ai_labs_note)}</td>
+                  <td><b>${u.total_score.toFixed(1)}</b><span class="score-bar"><span style="width:${u.total_score}%"></span></span></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Why the Top 5 Are at the Top</h2>
+        ${d.top5_rationale.map(t => `<div class="citation-card"><b>#${t.rank} ${esc(t.name)} (${t.score}/100)</b><div style="font-size:12.5px;color:#cbd5e1;margin-top:4px;">${esc(t.reason)}</div></div>`).join("")}
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>
