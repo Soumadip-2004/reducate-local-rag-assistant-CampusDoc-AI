@@ -266,5 +266,5 @@ Scored strictly on **public data** (`nirfindia.org` 2025, `naac.gov.in` / offici
 | Live-Call Code Walkthrough | [`deliverables/INTERVIEW_MASTER_GUIDE.md`](deliverables/INTERVIEW_MASTER_GUIDE.md) |
 | Submission Checklist (Rule #3/#4) | [`deliverables/SUBMISSION_CHECKLIST.md`](deliverables/SUBMISSION_CHECKLIST.md) |
 
-### AI Tool Disclosure (Rule #5)
+### AI Tool Disclosure 
 I used an AI coding assistant (**Antigravity**) to accelerate code scaffolding, UI styling, documentation formatting, and web-search synthesis for Part C public university data. All architectural choices (local `<4B` model selection, AVX2 compatibility fix, dual-mode RRF experiment, abstention gate, rubric weights), PDF verification, live benchmark execution, and failure diagnoses were directed, verified on-machine, and reviewed line-by-line so I can explain every component on a live call.
